@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private Digital Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-user-secret"></i>
+                <h1>Lite</h1>
+            </div>
+            <div class="status-badge local-only">
+                <span class="dot"></span> Local Network Only
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Input Area -->
+            <section class="input-section glass-panel">
+                <h2>New Entry</h2>
+                <textarea id="note-input" placeholder="Enter a personal note (e.g., 'Spent 500 on lunch')..." rows="3"></textarea>
+                <div class="input-actions">
+                    <button id="submit-btn" class="primary-btn">
+                        <i class="fa-solid fa-lock"></i> Process & Store
+                    </button>
+                </div>
+            </section>
+
+            <!-- Vault Area -->
+            <section class="vault-section">
+                <div class="vault-header">
+                    <h2><i class="fa-solid fa-vault"></i> The Data Vault</h2>
+                    <span id="vault-count" class="badge">0</span>
+                </div>
+                <div id="vault-grid" class="vault-grid">
+                    <!-- Notes will be injected here -->
+                    <div class="empty-state">Your vault is empty.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Consent Gate Modal -->
+    <div id="consent-modal" class="modal-overlay hidden">
+        <div class="modal glass-panel">
+            <div class="modal-header">
+                <i class="fa-solid fa-shield-halved warning-icon"></i>
+                <h3>Hushh Security Protocol</h3>
+            </div>
+            <div class="modal-body">
+                <p>An AI agent wants to: <strong>Analyze and Store Personal Note</strong></p>
+                <div class="data-preview" id="consent-data-preview"></div>
+                <p class="philosophy-text">
+                    <i class="fa-regular fa-lightbulb"></i> The Hushh Philosophy: No data moves without an explicit 'Y'. Do you grant permission to process this locally via Ollama?
+                </p>
+            </div>
+            <div class="modal-actions">
+                <button id="deny-btn" class="secondary-btn">Deny</button>
+                <button id="grant-btn" class="primary-btn approve-btn">Grant Permission</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
